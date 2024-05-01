@@ -66,3 +66,11 @@ class SaleOrder(models.Model):
         res = super()._amount_all()
         self.env["sale.order.line"].triple_discount_postprocess(prev_values)
         return res
+
+    def _compute_amount_undiscounted(self):
+        prev_values = dict()
+        for order in self:
+            prev_values.update(order.order_line.triple_discount_preprocess())
+        res = super()._compute_amount_undiscounted()
+        self.env["sale.order.line"].triple_discount_postprocess(prev_values)
+        return res
